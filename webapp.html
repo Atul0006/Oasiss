@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attractive To-Do App</title>
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #74ABE2, #5563DE);
+        margin: 0;
+        padding: 0;
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    h1 {
+        color: white;
+        margin-top: 20px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    .container {
+        width: 90%;
+        max-width: 700px;
+        margin-top: 20px;
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    }
+    .task-input {
+        display: flex;
+        gap: 10px;
+    }
+    input[type="text"] {
+        flex: 1;
+        padding: 10px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+    button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    .add-btn {
+        background: #28a745;
+        color: white;
+    }
+    .add-btn:hover {
+        background: #218838;
+    }
+    .task-section {
+        margin-top: 20px;
+    }
+    h2 {
+        margin-bottom: 10px;
+        color: #444;
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+    li {
+        background: #f9f9f9;
+        padding: 12px;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+    }
+    li:hover {
+        transform: scale(1.02);
+    }
+    .task-text {
+        flex: 1;
+    }
+    .timestamp {
+        font-size: 12px;
+        color: #777;
+    }
+    .actions button {
+        margin-left: 5px;
+        font-size: 14px;
+    }
+    .complete-btn {
+        background: #007bff;
+        color: white;
+    }
+    .edit-btn {
+        background: #ffc107;
+        color: white;
+    }
+    .delete-btn {
+        background: #dc3545;
+        color: white;
+    }
+</style>
+</head>
+<body>
+
+<h1>Daily To-Do App</h1>
+<div class="container">
+    <div class="task-input">
+        <input type="text" id="taskInput" placeholder="Enter your task...">
+        <button class="add-btn" onclick="addTask()">Add</button>
+    </div>
+
+    <div class="task-section">
+        <h2>Pending Tasks</h2>
+        <ul id="pendingList"></ul>
+    </div>
+
+    <div class="task-section">
+        <h2>Completed Tasks</h2>
+        <ul id="completedList"></ul>
+    </div>
+</div>
+
+<script>
+    function getCurrentTime() {
+        const now = new Date();
+        return now.toLocaleString();
+    }
+
+    function createTaskElement(text, timestamp, isCompleted = false) {
+        const li = document.createElement("li");
+
+        const taskDiv = document.createElement("div");
+        taskDiv.className = "task-text";
+        taskDiv.innerHTML = <strong>${text}</strong><br><span class="timestamp">${timestamp}</span>;
+        li.appendChild(taskDiv);
+
+        const actionsDiv = document.createElement("div");
+        actionsDiv.className = "actions";
+
+        if (!isCompleted) {
+            const completeBtn = document.createElement("button");
+            completeBtn.className = "complete-btn";
+            completeBtn.innerText = "✔";
+            completeBtn.onclick = () => markComplete(li, text);
+            actionsDiv.appendChild(completeBtn);
+        }
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "edit-btn";
+        editBtn.innerText = "✎";
+        editBtn.onclick = () => editTask(li, text, isCompleted);
+        actionsDiv.appendChild(editBtn);
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "delete-btn";
+        deleteBtn.innerText = "🗑";
+        deleteBtn.onclick = () => li.remove();
+        actionsDiv.appendChild(deleteBtn);
+
+        li.appendChild(actionsDiv);
+
+        return li;
+    }
+
+    function addTask() {
+        const input = document.getElementById("taskInput");
+        const taskText = input.value.trim();
+        if (taskText === "") return alert("Please enter a task!");
+
+        const li = createTaskElement(taskText, Added: ${getCurrentTime()});
+        document.getElementById("pendingList").appendChild(li);
+        input.value = "";
+    }
+
+    function markComplete(li, taskText) {
+        li.remove();
+        const completedLi = createTaskElement(taskText, Completed: ${getCurrentTime()}, true);
+        document.getElementById("completedList").appendChild(completedLi);
+    }
+
+    function editTask(li, oldText, isCompleted) {
+        const newText = prompt("Edit task:", oldText);
+        if (newText && newText.trim() !== "") {
+            li.querySelector(".task-text").innerHTML = <strong>${newText}</strong><br><span class="timestamp">${isCompleted ? "Completed" : "Added"}: ${getCurrentTime()}</span>;
+        }
+    }
+</script>
+
+</body>
+</html>
